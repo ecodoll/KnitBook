@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { fetchAuth } from "@/lib/supabase/auth-fetch";
 
 /**
  * 서버 컴포넌트용 Supabase 클라이언트를 생성한다.
@@ -11,6 +12,9 @@ const createClient = async () => {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      global: {
+        fetch: fetchAuth,
+      },
       cookies: {
         getAll: () => {
           return cookieStore.getAll();
