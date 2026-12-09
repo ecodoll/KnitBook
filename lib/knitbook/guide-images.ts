@@ -188,6 +188,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "크림색 가터 뜨개에 실 끝을 숨기는 바늘과 나무 그릇의 실",
     "끝은 내일로 미루지 않습니다. 실 끝을 가장자리 코를 따라 넣으면 오늘 목도리가 됩니다."
   ),
+  "three-needle-bind-off": hero(
+    "three-needle-bind-off-hero.jpg",
+    "세 개의 나무 바늘이 세이지 그린 어깨 조각을 맞붙인 모습",
+    "앞판과 뒷판의 어깨 코를 포개고, 세 번째 바늘로 같이 막습니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
