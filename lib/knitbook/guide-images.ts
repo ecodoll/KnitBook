@@ -178,6 +178,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "나무 탁자 위 리넨에 놓인 크림, 세이지, 적갈색 뜨개 장식 볼",
     "잔실로 뜬 작은 볼은 떨어져도 깨지지 않습니다. 리본 고리만 있으면 가지에 걸립니다."
   ),
+  "two-color-floats": hero(
+    "two-color-floats-hero.jpg",
+    "적갈색과 크림색이 섞인 작은 무늬 스와치와 나무 바늘",
+    "쓰지 않는 실은 천 뒤에 짧게 눕힙니다. 당겨 조이면 무늬의 폭이 줄어듭니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
