@@ -168,6 +168,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "린넨 위에 놓인 세이지 그린 비니와 줄자, 나무 바늘",
     "비니는 머리 둘레에서 조금 작게 떠서, 고무단이 앉아 있게 합니다."
   ),
+  "pick-up-button-band": hero(
+    "pick-up-button-band-hero.jpg",
+    "세이지 그린 뜨개 가장자리에서 코를 주워 올리는 나무 바늘",
+    "가장자리에서 한 코 안쪽에 바늘을 넣고, 새 코를 일정하게 올려 둡니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
