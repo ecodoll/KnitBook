@@ -34,6 +34,7 @@ const GUIDE_CATEGORY_MAP: Record<string, GuideCategory> = {
   "pouch-zipper": "project",
   "simple-winter-beanie": "project",
   "pick-up-button-band": "pattern",
+  "christmas-yarn-ornament": "project",
 };
 
 const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
@@ -60,6 +61,7 @@ const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
   "pouch-zipper": ["yarn", "needles"],
   "simple-winter-beanie": ["gauge", "needles"],
   "pick-up-button-band": ["needles", "gauge"],
+  "christmas-yarn-ornament": ["yarn"],
 };
 
 export type GuideLevel = "beginner" | "intermediate";

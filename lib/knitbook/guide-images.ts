@@ -173,6 +173,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "세이지 그린 뜨개 가장자리에서 코를 주워 올리는 나무 바늘",
     "가장자리에서 한 코 안쪽에 바늘을 넣고, 새 코를 일정하게 올려 둡니다."
   ),
+  "christmas-yarn-ornament": hero(
+    "christmas-yarn-ornament-hero.jpg",
+    "나무 탁자 위 리넨에 놓인 크림, 세이지, 적갈색 뜨개 장식 볼",
+    "잔실로 뜬 작은 볼은 떨어져도 깨지지 않습니다. 리본 고리만 있으면 가지에 걸립니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
