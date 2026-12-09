@@ -163,6 +163,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "지퍼가 반쯤 열린 세이지 그린 뜨개 파우치와 바늘, 마커",
     "지퍼는 입구보다 조금 짧게 고르고, 이를 피해서 테이프에만 답니다."
   ),
+  "simple-winter-beanie": hero(
+    "simple-winter-beanie-hero.jpg",
+    "린넨 위에 놓인 세이지 그린 비니와 줄자, 나무 바늘",
+    "비니는 머리 둘레에서 조금 작게 떠서, 고무단이 앉아 있게 합니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
