@@ -26,6 +26,7 @@ const GUIDE_CATEGORY_MAP: Record<string, GuideCategory> = {
   "project-journal": "project",
   "blocking-finish": "project",
   "top-down-vs-bottom-up": "project",
+  "winter-scarf-start": "project",
 };
 
 const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
@@ -44,6 +45,7 @@ const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
   "project-journal": ["gauge", "yarn"],
   "blocking-finish": ["gauge"],
   "top-down-vs-bottom-up": ["gauge", "yarn"],
+  "winter-scarf-start": ["needles", "yarn"],
 };
 
 export type GuideLevel = "beginner" | "intermediate";

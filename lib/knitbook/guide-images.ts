@@ -133,6 +133,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "세이지 그린 대바늘 스와치와 코바늘 그래니 스퀘어를 린넨 위에 나란히 둔 모습",
     "왼쪽은 대바늘로 뜬 천, 오른쪽은 코바늘로 뜬 네모. 같은 계열의 실이라도 결이 다릅니다."
   ),
+  "winter-scarf-start": hero(
+    "winter-scarf-start-hero.jpg",
+    "린넨 위에 놓인 크림색 목도리와 나무 대바늘, 작은 실뭉치",
+    "바늘에 걸린 채로 목에 둘러 보면, 단을 세기 전에 길이가 충분한지 알 수 있습니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
