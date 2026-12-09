@@ -3,8 +3,12 @@ import { notFound } from "next/navigation";
 import GuideArticleView from "@/components/site/GuideArticleView";
 import { getGuideHeroFigure } from "@/lib/knitbook/guide-images";
 import { getAllGuides, getGuideBySlug } from "@/lib/knitbook/guides";
+import { withPublicCanonical } from "@/lib/knitbook/public-metadata";
 
 type GuideDetailPageProps = PageProps<"/guides/[slug]">;
+
+/** 사이트맵에 있는 가이드만 열고, 없는 슬러그는 바로 404로 보낸다. */
+export const dynamicParams = false;
 
 /**
  * 가이드 상세 경로를 미리 만든다.
@@ -25,12 +29,16 @@ export const generateMetadata = async ({
   if (!guide) {
     return {
       title: "가이드를 찾을 수 없어요",
+      robots: {
+        index: false,
+        follow: false,
+      },
     };
   }
 
   const hero = getGuideHeroFigure(guide.slug);
 
-  return {
+  return withPublicCanonical(`/guides/${guide.slug}`, {
     title: guide.title,
     description: guide.description,
     openGraph: {
@@ -49,7 +57,7 @@ export const generateMetadata = async ({
           }
         : {}),
     },
-  };
+  });
 };
 
 /**
