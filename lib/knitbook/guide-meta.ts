@@ -30,6 +30,7 @@ const GUIDE_CATEGORY_MAP: Record<string, GuideCategory> = {
   "cable-one-column": "pattern",
   "winter-yarn-choice": "yarn",
   "cardigan-buttons": "project",
+  "gift-hand-warmers": "project",
 };
 
 const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
@@ -52,6 +53,7 @@ const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
   "cable-one-column": ["needles", "abbreviations"],
   "winter-yarn-choice": ["yarn", "needles"],
   "cardigan-buttons": ["needles", "yarn"],
+  "gift-hand-warmers": ["needles", "gauge"],
 };
 
 export type GuideLevel = "beginner" | "intermediate";

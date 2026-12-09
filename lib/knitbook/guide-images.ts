@@ -153,6 +153,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "세이지 그린 가디건 앞단에 달린 나무 단추 세 개와 바느질 바늘",
     "단추는 앞단의 폭과 간격을 먼저 정한 뒤에 고릅니다."
   ),
+  "gift-hand-warmers": hero(
+    "gift-hand-warmers-hero.jpg",
+    "린넨 위에 놓인 크림색 핸드워머 한 켤레와 실, 나무 바늘",
+    "핸드워머는 손가락을 나누지 않습니다. 손목 둘레와 엄지 구멍만 맞으면 됩니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
