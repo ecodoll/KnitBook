@@ -158,6 +158,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "린넨 위에 놓인 크림색 핸드워머 한 켤레와 실, 나무 바늘",
     "핸드워머는 손가락을 나누지 않습니다. 손목 둘레와 엄지 구멍만 맞으면 됩니다."
   ),
+  "pouch-zipper": hero(
+    "pouch-zipper-hero.jpg",
+    "지퍼가 반쯤 열린 세이지 그린 뜨개 파우치와 바늘, 마커",
+    "지퍼는 입구보다 조금 짧게 고르고, 이를 피해서 테이프에만 답니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
