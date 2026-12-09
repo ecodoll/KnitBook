@@ -15,6 +15,8 @@ import {
   LANDING_STEPS,
 } from "@/lib/knitbook/landing-content";
 import { SITE_NAME } from "@/lib/knitbook/site";
+import { PUBLIC_TOOLS } from "@/lib/knitbook/tools-data";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -87,6 +89,49 @@ const LandingPage = () => {
           </div>
         </div>
         <LandingHeroVisual />
+      </section>
+
+      <section className="space-y-4" aria-labelledby="tools-heading">
+        <div className="flex items-end justify-between gap-3">
+          <div className="space-y-1">
+            <h2
+              id="tools-heading"
+              className="font-heading text-xl font-semibold text-foreground"
+            >
+              로그인 없이 바로 쓰는 뜨개 도구
+            </h2>
+            <p className="text-sm leading-6 text-muted-foreground">
+              게이지 계산, 실 소요량 계산, 바늘 호수 변환표, 영문 도안 약어
+              사전을 바로 사용할 수 있습니다.
+            </p>
+          </div>
+          <Link
+            href="/tools"
+            className="shrink-0 text-sm font-medium text-primary underline-offset-4 hover:underline"
+          >
+            전체 도구
+          </Link>
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {PUBLIC_TOOLS.map((tool) => (
+            <li key={tool.slug}>
+              <Link
+                href={tool.href}
+                className="block h-full rounded-xl border border-border bg-card p-4 transition-colors hover:bg-muted/60"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-heading text-base font-semibold text-foreground">
+                    {tool.shortTitle}
+                  </p>
+                  <Badge variant="secondary">{tool.badge}</Badge>
+                </div>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {tool.description}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="space-y-4" aria-labelledby="guide-heading">

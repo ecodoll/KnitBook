@@ -2,8 +2,9 @@ import Link from "next/link";
 import { getContactEmail, SITE_NAME } from "@/lib/knitbook/site";
 
 const FOOTER_LINKS = [
-  { href: "/about", label: "소개" },
+  { href: "/tools", label: "뜨개 도구" },
   { href: "/guides", label: "뜨개 가이드" },
+  { href: "/about", label: "소개" },
   { href: "/privacy", label: "개인정보처리방침" },
   { href: "/terms", label: "이용약관" },
   { href: "/contact", label: "문의" },

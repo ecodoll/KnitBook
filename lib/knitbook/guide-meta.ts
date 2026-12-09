@@ -1,0 +1,104 @@
+import { getAllGuides, type GuideArticle } from "@/lib/knitbook/guides";
+import { PUBLIC_TOOLS, type PublicToolMeta } from "@/lib/knitbook/tools-data";
+
+export type GuideCategory = "beginner" | "yarn" | "pattern" | "project";
+
+export const GUIDE_CATEGORY_LABELS: Record<GuideCategory, string> = {
+  beginner: "입문 · 도구",
+  yarn: "실 · 재고",
+  pattern: "도안 · 게이지",
+  project: "작품 · 기록",
+};
+
+const GUIDE_CATEGORY_MAP: Record<string, GuideCategory> = {
+  "knitting-slang": "beginner",
+  "beginner-kit": "beginner",
+  "choose-needles": "beginner",
+  "fix-dropped-stitch": "beginner",
+  "read-yarn-label": "yarn",
+  "yarn-stash-reset": "yarn",
+  "yarn-care-wash": "yarn",
+  "yarn-substitution-math": "yarn",
+  "gauge-swatch": "pattern",
+  "pattern-pdf-care": "pattern",
+  "english-pattern-basics": "pattern",
+  "magic-loop-and-short-rows": "pattern",
+  "project-journal": "project",
+  "blocking-finish": "project",
+  "top-down-vs-bottom-up": "project",
+};
+
+const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
+  "knitting-slang": ["abbreviations"],
+  "beginner-kit": ["needles", "abbreviations"],
+  "choose-needles": ["needles", "gauge"],
+  "fix-dropped-stitch": ["needles"],
+  "read-yarn-label": ["yarn", "needles"],
+  "yarn-stash-reset": ["yarn"],
+  "yarn-care-wash": ["yarn"],
+  "yarn-substitution-math": ["yarn", "gauge"],
+  "gauge-swatch": ["gauge", "needles"],
+  "pattern-pdf-care": ["abbreviations", "gauge"],
+  "english-pattern-basics": ["abbreviations", "needles"],
+  "magic-loop-and-short-rows": ["needles", "abbreviations"],
+  "project-journal": ["gauge", "yarn"],
+  "blocking-finish": ["gauge"],
+  "top-down-vs-bottom-up": ["gauge", "yarn"],
+};
+
+export type GuideLevel = "beginner" | "intermediate";
+
+export const GUIDE_LEVEL_LABELS: Record<GuideLevel, string> = {
+  beginner: "초급",
+  intermediate: "중급",
+};
+
+const GUIDE_LEVEL_MAP: Record<string, GuideLevel> = {
+  "top-down-vs-bottom-up": "intermediate",
+  "yarn-substitution-math": "intermediate",
+  "magic-loop-and-short-rows": "intermediate",
+};
+
+/**
+ * 가이드 슬러그에 해당하는 난이도를 반환한다.
+ */
+export const getGuideLevel = (slug: string): GuideLevel => {
+  return GUIDE_LEVEL_MAP[slug] ?? "beginner";
+};
+
+/**
+ * 가이드 슬러그에 해당하는 카테고리를 반환한다.
+ */
+export const getGuideCategory = (slug: string): GuideCategory => {
+  return GUIDE_CATEGORY_MAP[slug] ?? "beginner";
+};
+
+/**
+ * 가이드와 연결된 공개 뜨개 도구 목록을 반환한다.
+ */
+export const getRelatedToolsForGuide = (slug: string): PublicToolMeta[] => {
+  const toolSlugs = GUIDE_TOOL_MAP[slug] ?? ["gauge", "yarn"];
+  return toolSlugs
+    .map((toolSlug) => PUBLIC_TOOLS.find((tool) => tool.slug === toolSlug))
+    .filter((tool): tool is PublicToolMeta => Boolean(tool));
+};
+
+/**
+ * 같은 카테고리를 우선으로 관련 가이드 글을 반환한다.
+ */
+export const getRelatedGuides = (
+  slug: string,
+  limit = 3
+): GuideArticle[] => {
+  const currentCategory = getGuideCategory(slug);
+  const others = getAllGuides().filter((guide) => guide.slug !== slug);
+
+  const sameCategory = others.filter(
+    (guide) => getGuideCategory(guide.slug) === currentCategory
+  );
+  const differentCategory = others.filter(
+    (guide) => getGuideCategory(guide.slug) !== currentCategory
+  );
+
+  return [...sameCategory, ...differentCategory].slice(0, limit);
+};

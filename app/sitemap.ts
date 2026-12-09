@@ -12,6 +12,11 @@ const sitemap = (): MetadataRoute.Sitemap => {
   const staticPaths = [
     { path: "", changeFrequency: "weekly" as const, priority: 1 },
     { path: "/guides", changeFrequency: "weekly" as const, priority: 0.9 },
+    { path: "/tools", changeFrequency: "weekly" as const, priority: 0.9 },
+    { path: "/tools/gauge", changeFrequency: "monthly" as const, priority: 0.85 },
+    { path: "/tools/yarn", changeFrequency: "monthly" as const, priority: 0.85 },
+    { path: "/tools/needles", changeFrequency: "monthly" as const, priority: 0.85 },
+    { path: "/tools/abbreviations", changeFrequency: "monthly" as const, priority: 0.85 },
     { path: "/about", changeFrequency: "monthly" as const, priority: 0.7 },
     { path: "/privacy", changeFrequency: "monthly" as const, priority: 0.6 },
     { path: "/terms", changeFrequency: "monthly" as const, priority: 0.6 },

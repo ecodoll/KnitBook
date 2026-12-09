@@ -4,8 +4,9 @@ import { getAuthUser } from "@/lib/knitbook/app-user";
 import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
-  { href: "/about", label: "소개" },
+  { href: "/tools", label: "도구" },
   { href: "/guides", label: "가이드" },
+  { href: "/about", label: "소개" },
   { href: "/contact", label: "문의" },
 ] as const;
 
@@ -35,7 +36,11 @@ const SiteHeader = async () => {
               nativeButton={false}
               variant="ghost"
               size="sm"
-              className={link.href === "/guides" ? undefined : "hidden sm:inline-flex"}
+              className={
+                link.href === "/guides" || link.href === "/tools"
+                  ? undefined
+                  : "hidden sm:inline-flex"
+              }
               render={<Link href={link.href} />}
             >
               {link.label}

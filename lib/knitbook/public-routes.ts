@@ -11,12 +11,13 @@ const PUBLIC_EXACT_PATHS = [
   "/terms",
   "/contact",
   "/guides",
+  "/tools",
   "/robots.txt",
   "/sitemap.xml",
   "/ads.txt",
 ] as const;
 
-const PUBLIC_PREFIXES = ["/guides/"] as const;
+const PUBLIC_PREFIXES = ["/guides/", "/tools/"] as const;
 
 const PROTECTED_PREFIXES = ["/patterns", "/projects", "/yarns"] as const;
 

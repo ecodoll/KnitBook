@@ -5,30 +5,45 @@ import {
   getGuideHeroFigure,
   getGuideSectionFigure,
 } from "@/lib/knitbook/guide-images";
+import {
+  getGuideCategory,
+  getGuideLevel,
+  getRelatedGuides,
+  getRelatedToolsForGuide,
+  GUIDE_CATEGORY_LABELS,
+  GUIDE_LEVEL_LABELS,
+} from "@/lib/knitbook/guide-meta";
 import type { GuideArticle } from "@/lib/knitbook/guides";
+import { Badge } from "@/components/ui/badge";
 
 type GuideArticleViewProps = {
   guide: GuideArticle;
 };
 
 /**
- * 공개 가이드 원문과 하단 광고 영역을 렌더한다.
+ * 공개 가이드 원문과 관련 도구·관련 글·광고 영역을 렌더한다.
  */
 const GuideArticleView = ({ guide }: GuideArticleViewProps) => {
   const hero = getGuideHeroFigure(guide.slug);
+  const category = getGuideCategory(guide.slug);
+  const relatedTools = getRelatedToolsForGuide(guide.slug);
+  const relatedGuides = getRelatedGuides(guide.slug, 3);
 
   return (
     <article className="space-y-8">
       <header className="space-y-3">
-        <p className="text-sm text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <Link href="/guides" className="underline-offset-4 hover:underline">
             뜨개 가이드
           </Link>
-          <span className="mx-2" aria-hidden>
-            /
-          </span>
-          {guide.readingMinutes}분 읽기
-        </p>
+          <span aria-hidden>/</span>
+          <Badge variant="secondary">{GUIDE_CATEGORY_LABELS[category]}</Badge>
+          <Badge variant="outline">
+            {GUIDE_LEVEL_LABELS[getGuideLevel(guide.slug)]}
+          </Badge>
+          <span aria-hidden>·</span>
+          <span>{guide.readingMinutes}분 읽기</span>
+        </div>
         <h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground">
           {guide.title}
         </h1>
@@ -47,7 +62,10 @@ const GuideArticleView = ({ guide }: GuideArticleViewProps) => {
 
       <div className="space-y-8">
         {guide.sections.map((section) => {
-          const sectionFigure = getGuideSectionFigure(guide.slug, section.heading);
+          const sectionFigure = getGuideSectionFigure(
+            guide.slug,
+            section.heading
+          );
 
           return (
             <section key={section.heading} className="space-y-3">
@@ -67,6 +85,65 @@ const GuideArticleView = ({ guide }: GuideArticleViewProps) => {
           );
         })}
       </div>
+
+      {relatedTools.length > 0 ? (
+        <section
+          aria-labelledby="related-tools-heading"
+          className="space-y-3 rounded-xl border border-border bg-card p-5"
+        >
+          <h2
+            id="related-tools-heading"
+            className="font-heading text-base font-semibold text-foreground"
+          >
+            바로 써 보는 뜨개 도구
+          </h2>
+          <ul className="grid gap-2.5 sm:grid-cols-2">
+            {relatedTools.map((tool) => (
+              <li key={tool.slug}>
+                <Link
+                  href={tool.href}
+                  className="block rounded-lg border border-border bg-background p-3 transition-colors hover:bg-muted/60"
+                >
+                  <p className="text-sm font-medium text-primary">
+                    {tool.title} →
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                    {tool.description}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {relatedGuides.length > 0 ? (
+        <section aria-labelledby="related-guides-heading" className="space-y-3">
+          <h2
+            id="related-guides-heading"
+            className="font-heading text-base font-semibold text-foreground"
+          >
+            이어서 읽으면 좋은 가이드
+          </h2>
+          <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+            {relatedGuides.map((item) => (
+              <li key={item.slug}>
+                <Link
+                  href={`/guides/${item.slug}`}
+                  className="flex items-baseline justify-between gap-3 px-4 py-3 transition-colors hover:bg-muted/60"
+                >
+                  <span className="text-sm font-medium text-foreground">
+                    {item.title}
+                  </span>
+                  <span className="shrink-0 text-xs text-muted-foreground">
+                    {item.readingMinutes}분
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <ContentAd slot="guide" className="py-2" />
     </article>

@@ -83,6 +83,36 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "대바늘, 줄바늘, 코바늘과 실을 린넨 위에 나란히 둔 모습",
     "도구는 도안이 정한 호수와 뜨는 방식에 맞추어 한두 개부터 고릅니다."
   ),
+  "english-pattern-basics": hero(
+    "english-pattern-basics-hero.jpg",
+    "뜨개 기호가 그려진 영문 도안 노트와 세이지 그린 실, 허브티 일러스트",
+    "영문 도안은 영어 독해가 아니라 기호와 반복 규칙을 읽는 일에 가깝습니다."
+  ),
+  "fix-dropped-stitch": hero(
+    "fix-dropped-stitch-hero.jpg",
+    "코바늘로 빠진 코를 부드럽게 끌어올리는 수채화 일러스트",
+    "코가 한두 개 빠졌다고 처음부터 풀 필요는 없어요. 코바늘 하나로 사다리 타듯 살릴 수 있습니다."
+  ),
+  "yarn-care-wash": hero(
+    "yarn-care-wash-hero.jpg",
+    "창가 대야에서 미지근한 물에 담가 손세탁하는 니트 스웨터 일러스트",
+    "울과 알파카는 비비지 않고 눌러 빨아 눕혀 말리는 것만 지켜도 수명이 훨씬 길어집니다."
+  ),
+  "top-down-vs-bottom-up": hero(
+    "top-down-vs-bottom-up-hero.jpg",
+    "탑다운 래글런 스웨터와 바텀업 풀오버의 구조를 비교한 패션 스케치 일러스트",
+    "어깨선과 이즈(Ease) 설계에 따라 탑다운과 바텀업 중 어떤 구조가 유리한지 달라집니다."
+  ),
+  "yarn-substitution-math": hero(
+    "yarn-substitution-math-hero.jpg",
+    "메리노 울, 모헤어, 면실 타래와 황동 저울, 게이지 스와치 일러스트",
+    "대용 실은 무게(g)가 아니라 100g당 미터(m/100g)와 섬유 탄성·드레이프로 맞춰야 실패가 줄어듭니다."
+  ),
+  "magic-loop-and-short-rows": hero(
+    "magic-loop-and-short-rows-hero.jpg",
+    "긴 줄바늘로 매직루프를 뜨는 양말과 경사뜨기 곡선 일러스트",
+    "매직루프의 래더링 방지와 독일식 경사뜨기(GSR)의 이중 코 처리가 옷과 양말의 완성도를 가릅니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
