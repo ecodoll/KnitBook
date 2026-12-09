@@ -138,6 +138,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "린넨 위에 놓인 크림색 목도리와 나무 대바늘, 작은 실뭉치",
     "바늘에 걸린 채로 목에 둘러 보면, 단을 세기 전에 길이가 충분한지 알 수 있습니다."
   ),
+  "cable-one-column": hero(
+    "cable-one-column-hero.jpg",
+    "한 줄 케이블이 가운데 있는 세이지 그린 스와치와 나무 보조 바늘",
+    "케이블은 새 뜨기법이 아니라, 몇 코의 순서를 잠시 바꾸는 일입니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
