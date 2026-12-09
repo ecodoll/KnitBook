@@ -183,6 +183,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "적갈색과 크림색이 섞인 작은 무늬 스와치와 나무 바늘",
     "쓰지 않는 실은 천 뒤에 짧게 눕힙니다. 당겨 조이면 무늬의 폭이 줄어듭니다."
   ),
+  "finish-unfinished-scarf": hero(
+    "finish-unfinished-scarf-hero.jpg",
+    "크림색 가터 뜨개에 실 끝을 숨기는 바늘과 나무 그릇의 실",
+    "끝은 내일로 미루지 않습니다. 실 끝을 가장자리 코를 따라 넣으면 오늘 목도리가 됩니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
