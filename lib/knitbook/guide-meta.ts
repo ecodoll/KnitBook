@@ -29,6 +29,7 @@ const GUIDE_CATEGORY_MAP: Record<string, GuideCategory> = {
   "winter-scarf-start": "project",
   "cable-one-column": "pattern",
   "winter-yarn-choice": "yarn",
+  "cardigan-buttons": "project",
 };
 
 const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
@@ -50,6 +51,7 @@ const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
   "winter-scarf-start": ["needles", "yarn"],
   "cable-one-column": ["needles", "abbreviations"],
   "winter-yarn-choice": ["yarn", "needles"],
+  "cardigan-buttons": ["needles", "yarn"],
 };
 
 export type GuideLevel = "beginner" | "intermediate";
@@ -64,6 +66,7 @@ const GUIDE_LEVEL_MAP: Record<string, GuideLevel> = {
   "yarn-substitution-math": "intermediate",
   "magic-loop-and-short-rows": "intermediate",
   "cable-one-column": "intermediate",
+  "cardigan-buttons": "intermediate",
 };
 
 /**

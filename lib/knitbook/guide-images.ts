@@ -148,6 +148,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "린넨 위에 놓인 적갈색, 크림색, 숲녹색 실 타래와 작은 스와치",
     "굵기가 비슷해도 섬유가 다르면 따뜻함과 피부에 닿는 느낌이 달라집니다."
   ),
+  "cardigan-buttons": hero(
+    "cardigan-buttons-hero.jpg",
+    "세이지 그린 가디건 앞단에 달린 나무 단추 세 개와 바느질 바늘",
+    "단추는 앞단의 폭과 간격을 먼저 정한 뒤에 고릅니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
