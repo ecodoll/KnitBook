@@ -143,6 +143,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "한 줄 케이블이 가운데 있는 세이지 그린 스와치와 나무 보조 바늘",
     "케이블은 새 뜨기법이 아니라, 몇 코의 순서를 잠시 바꾸는 일입니다."
   ),
+  "winter-yarn-choice": hero(
+    "winter-yarn-choice-hero.jpg",
+    "린넨 위에 놓인 적갈색, 크림색, 숲녹색 실 타래와 작은 스와치",
+    "굵기가 비슷해도 섬유가 다르면 따뜻함과 피부에 닿는 느낌이 달라집니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {

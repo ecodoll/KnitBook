@@ -28,6 +28,7 @@ const GUIDE_CATEGORY_MAP: Record<string, GuideCategory> = {
   "top-down-vs-bottom-up": "project",
   "winter-scarf-start": "project",
   "cable-one-column": "pattern",
+  "winter-yarn-choice": "yarn",
 };
 
 const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
@@ -48,6 +49,7 @@ const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
   "top-down-vs-bottom-up": ["gauge", "yarn"],
   "winter-scarf-start": ["needles", "yarn"],
   "cable-one-column": ["needles", "abbreviations"],
+  "winter-yarn-choice": ["yarn", "needles"],
 };
 
 export type GuideLevel = "beginner" | "intermediate";
