@@ -13,6 +13,7 @@ export const GUIDE_CATEGORY_LABELS: Record<GuideCategory, string> = {
 const GUIDE_CATEGORY_MAP: Record<string, GuideCategory> = {
   "knitting-slang": "beginner",
   "beginner-kit": "beginner",
+  "cast-on-first-stitches": "beginner",
   "choose-needles": "beginner",
   "fix-dropped-stitch": "beginner",
   "read-yarn-label": "yarn",
@@ -43,6 +44,7 @@ const GUIDE_CATEGORY_MAP: Record<string, GuideCategory> = {
 const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
   "knitting-slang": ["abbreviations"],
   "beginner-kit": ["needles", "abbreviations"],
+  "cast-on-first-stitches": ["needles", "abbreviations"],
   "choose-needles": ["needles", "gauge"],
   "fix-dropped-stitch": ["needles"],
   "read-yarn-label": ["yarn", "needles"],
