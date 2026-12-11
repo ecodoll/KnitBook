@@ -73,6 +73,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "대바늘, 가위, 코 마커, 자와 실이 가지런히 놓인 입문 준비물",
     "첫 작품에 필요한 것만 챙기면 됩니다. 세트부터 모을 필요는 없습니다."
   ),
+  "cast-on-first-stitches": hero(
+    "cast-on-first-stitches-hero.jpg",
+    "린넨 위에서 나무 바늘에 크림색 첫 코를 올린 모습",
+    "매듭 하나로 시작해 엄지로 실을 벌리면, 첫 줄의 코가 바늘에 앉습니다."
+  ),
   "blocking-finish": hero(
     "blocking-finish-hero.jpg",
     "블로킹 매트 위에 핀으로 고정한 젖은 뜨개 패널",
