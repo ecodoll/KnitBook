@@ -36,6 +36,38 @@ const redirectToLogin = (request: NextRequest, from?: NextResponse) => {
 };
 
 /**
+ * 리액트 부트스트랩이 HTML에 남기는 표식 경로다.
+ * 구글봇이 스크립트의 "/&" 를 링크로 수집한다.
+ */
+const CRAWLER_MARKER_PATHS = new Set(["/&", "/$"]);
+
+/**
+ * 퍼센트 인코딩된 경로를 한 번 풀어 표식과 비교한다.
+ */
+const decodePathname = (pathname: string) => {
+  try {
+    return decodeURIComponent(pathname);
+  } catch {
+    return pathname;
+  }
+};
+
+/**
+ * 크롤러가 표식으로 오인한 주소를 홈으로 보낸다.
+ */
+const redirectCrawlerMarkerToHome = (request: NextRequest) => {
+  const pathname = decodePathname(request.nextUrl.pathname);
+  if (!CRAWLER_MARKER_PATHS.has(pathname)) {
+    return null;
+  }
+
+  const url = request.nextUrl.clone();
+  url.pathname = "/";
+  url.search = "";
+  return NextResponse.redirect(url, 308);
+};
+
+/**
  * 공개 랜딩은 / 만 쓰도록 /welcome 을 홈으로 보낸다.
  */
 const redirectWelcomeToHome = (request: NextRequest, from?: NextResponse) => {
@@ -60,6 +92,11 @@ const hasSupabaseConfig = () => {
  * KnitBook 요청 미들웨어 진입점이다.
  */
 const middleware = async (request: NextRequest) => {
+  const markerRedirect = redirectCrawlerMarkerToHome(request);
+  if (markerRedirect) {
+    return markerRedirect;
+  }
+
   const pathname = request.nextUrl.pathname;
   const onAuthPage = isAuthPath(pathname);
 
