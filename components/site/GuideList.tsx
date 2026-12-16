@@ -6,6 +6,7 @@ import Link from "next/link";
 import EmptyState from "@/components/knitbook/shared/EmptyState";
 import { getGuideHeroFigure } from "@/lib/knitbook/guide-images";
 import {
+  formatGuideDate,
   getGuideCategory,
   getGuideLevel,
   GUIDE_CATEGORY_LABELS,
@@ -103,9 +104,12 @@ const GuideList = () => {
                     <Badge variant="outline">
                       {GUIDE_LEVEL_LABELS[getGuideLevel(guide.slug)]}
                     </Badge>
-                    <p className="text-xs text-muted-foreground">
-                      {guide.readingMinutes}분 읽기
-                    </p>
+                    <time
+                      dateTime={guide.publishedAt}
+                      className="text-xs text-muted-foreground"
+                    >
+                      {formatGuideDate(guide.publishedAt)} 올림
+                    </time>
                   </div>
                   <h2 className="mt-2 font-heading text-lg font-semibold text-foreground">
                     {guide.title}

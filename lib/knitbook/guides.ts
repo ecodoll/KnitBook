@@ -15,7 +15,6 @@ export type GuideArticle = {
   description: string;
   publishedAt: string;
   updatedAt: string;
-  readingMinutes: number;
   sections: GuideSection[];
 };
 
@@ -28,7 +27,6 @@ export const GUIDES: GuideArticle[] = [
       "해리포터 크루시오를 희화화한 푸르시오, 거꾸로 걷는 팅크, 실과 치킨의 대결까지. 처음 들으면 웃기고 알고 나면 공감되는 뜨개 말을 풀어 봅니다.",
     publishedAt: "2026-09-16",
     updatedAt: "2026-09-16",
-    readingMinutes: 8,
     sections: [
       {
         heading: "푸르시오는 크루시오에서 왔습니다",
@@ -70,9 +68,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "게이지 스와치",
     description:
       "도안 속 게이지가 내 손과 다를 때 작품이 커지거나 작아집니다. 스와치를 뜨고 측정하는 현실적인 순서를 정리했습니다.",
-    publishedAt: "2026-09-01",
+    publishedAt: "2026-09-09",
     updatedAt: "2026-09-16",
-    readingMinutes: 9,
     sections: [
       {
         heading: "게이지가 어긋나면 생기는 일",
@@ -113,9 +110,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "실 라벨 읽기",
     description:
       "실 라벨의 숫자만 알아도 대용 실을 고르고, 같은 색을 추가 구매하고, 재고를 정리하기가 쉬워집니다.",
-    publishedAt: "2026-09-02",
+    publishedAt: "2026-09-09",
     updatedAt: "2026-09-16",
-    readingMinutes: 8,
     sections: [
       {
         heading: "라벨에 꼭 있는 네 가지",
@@ -154,9 +150,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "작품 기록",
     description:
       "몇 단까지 떴는지만 적으면 몇 주 뒤 다시 집을 때 막힙니다. 실, 바늘, 변경 사항까지 남기는 짧은 기록 습관을 제안합니다.",
-    publishedAt: "2026-09-03",
+    publishedAt: "2026-09-09",
     updatedAt: "2026-09-16",
-    readingMinutes: 8,
     sections: [
       {
         heading: "다시 집을 때 막히는 지점",
@@ -196,9 +191,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "실 재고 정리",
     description:
       "타래를 세는 대신 미터와 상태를 기준으로 재고를 나누면, 다음에 무엇을 살지와 무엇을 뜰지가 분명해집니다.",
-    publishedAt: "2026-09-04",
+    publishedAt: "2026-09-09",
     updatedAt: "2026-09-16",
-    readingMinutes: 9,
     sections: [
       {
         heading: "실이 쌓이는 전형적인 이유",
@@ -239,9 +233,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "도안 보관",
     description:
       "메일함, 클라우드, 휴대폰 다운로드 폴더에 흩어진 도안을 작품과 연결해 두는 현실적인 방법을 정리했습니다.",
-    publishedAt: "2026-09-05",
+    publishedAt: "2026-09-09",
     updatedAt: "2026-09-16",
-    readingMinutes: 8,
     sections: [
       {
         heading: "도안이 사라지는 위치",
@@ -281,9 +274,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "입문 준비물",
     description:
       "초보가 한 번에 공구를 모으려다 지치는 일을 줄이기 위해, 첫 작품 기준으로 준비물을 나눠 보았습니다.",
-    publishedAt: "2026-09-06",
+    publishedAt: "2026-09-09",
     updatedAt: "2026-09-16",
-    readingMinutes: 9,
     sections: [
       {
         heading: "첫 작품부터 정하면 공구가 정해집니다",
@@ -322,9 +314,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "블로킹",
     description:
       "다 뜬 뒤 물과 핀으로 모양을 다듬으면 코가 살아나고 길이가 안정됩니다. 섬유별로 과하지 않게 하는 방법을 정리했습니다.",
-    publishedAt: "2026-09-12",
+    publishedAt: "2026-09-16",
     updatedAt: "2026-09-16",
-    readingMinutes: 8,
     sections: [
       {
         heading: "블로킹이 하는 일과 하지 않는 일",
@@ -357,9 +348,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "바늘 고르기",
     description:
       "바늘을 세트부터 사면 서랍만 늘어납니다. 도안이 요구하는 호수와 뜨는 방식만 보고 한두 개부터 고르는 기준을 안내합니다.",
-    publishedAt: "2026-09-14",
+    publishedAt: "2026-09-16",
     updatedAt: "2026-09-16",
-    readingMinutes: 8,
     sections: [
       {
         heading: "도안이 바늘을 이미 정하고 있습니다",
@@ -394,7 +384,6 @@ export const GUIDES: GuideArticle[] = [
       "대바늘, 줄바늘, 양끝바늘, 코바늘이 각각 잘하는 일이 다릅니다. 호수와 소재, 첫 코를 거는 마음까지 초보 말로 풀어 봅니다.",
     publishedAt: "2026-09-17",
     updatedAt: "2026-09-17",
-    readingMinutes: 10,
     sections: [
       {
         heading: "바늘 가게에 들어가면 숲이 펼쳐집니다",
@@ -446,7 +435,6 @@ export const GUIDES: GuideArticle[] = [
       "스웨터와 모자, 가방과 파우치, 장갑과 코스터까지. 직접 만든 작품을 입고 메고 쓰는 경험이 왜 좋은지, 어떤 것부터 떠 볼지 풀어 봅니다.",
     publishedAt: "2026-09-18",
     updatedAt: "2026-09-18",
-    readingMinutes: 9,
     sections: [
       {
         heading: "코가 쌓이면 입을 것이 됩니다",
@@ -498,7 +486,6 @@ export const GUIDES: GuideArticle[] = [
       "다 뜬 뒤가 관리의 시작입니다. 울·면·아크릴별로 세탁하고 눕혀 말리고, 보풀과 좀을 다루는 현실적인 순서를 정리했습니다.",
     publishedAt: "2026-09-21",
     updatedAt: "2026-09-21",
-    readingMinutes: 9,
     sections: [
       {
         heading: "끝맺음과 관리는 다른 일입니다",
@@ -550,7 +537,6 @@ export const GUIDES: GuideArticle[] = [
       "대바늘은 코를 줄줄이 바늘에 올려 두고, 코바늘은 갈고리에 한 코만 걸칩니다. 도구의 특징과, 그 차이가 옷·가방·인형에서 어떻게 보이는지 정리했습니다.",
     publishedAt: "2026-10-01",
     updatedAt: "2026-10-01",
-    readingMinutes: 9,
     sections: [
       {
         heading: "같은 실인데 손이 다릅니다",
@@ -600,9 +586,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "영문 도안 입문",
     description:
       "영어가 가득한 도안을 열자마자 닫아 버린 적 있다면, 문장 전체를 번역하려 하지 말고 구조와 핵심 약어 5가지만 먼저 짚어 보세요.",
-    publishedAt: "2026-10-02",
+    publishedAt: "2026-12-09",
     updatedAt: "2026-12-09",
-    readingMinutes: 7,
     sections: [
       {
         heading: "영문 도안은 영어 시험이 아니에요",
@@ -634,9 +619,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "빠진 코 살리기",
     description:
       "바늘에서 코가 쏙 빠져 아래로 주르륵 풀려도 처음부터 다 풀 필요는 없어요. 코바늘 하나로 감쪽같이 복구하는 순서를 정리했어요.",
-    publishedAt: "2026-10-10",
+    publishedAt: "2026-12-09",
     updatedAt: "2026-12-09",
-    readingMinutes: 6,
     sections: [
       {
         heading: "코가 빠졌을 때 제일 먼저 할 일은 ‘멈추기’예요",
@@ -667,9 +651,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "섬유별 니트 세탁법",
     description:
       "몇 주 동안 뜬 스웨터가 세탁 한 번에 줄어들면 너무 속상하죠. 울·알파카·면·아크릴 등 섬유별 세탁과 건조 요령을 쉽게 정리했어요.",
-    publishedAt: "2026-10-18",
+    publishedAt: "2026-12-09",
     updatedAt: "2026-12-09",
-    readingMinutes: 7,
     sections: [
       {
         heading: "울과 알파카는 ‘온도 변화’와 ‘마찰’만 피하면 돼요",
@@ -700,9 +683,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "탑다운 vs 바텀업 설계",
     description:
       "목에서 내려 뜨는 탑다운과 밑단에서 올라가는 바텀업은 단순히 방향만 다른 게 아닙니다. 구조적 안정감, 핏 조절, 이즈(Ease) 계산 관점에서 비교합니다.",
-    publishedAt: "2026-11-04",
+    publishedAt: "2026-12-09",
     updatedAt: "2026-12-09",
-    readingMinutes: 9,
     sections: [
       {
         heading: "탑다운(Top-down): 입어 보며 기장과 소매를 미세 조정할 때",
@@ -733,9 +715,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "대용 실 치환 계산",
     description:
       "도안 지정 실을 구할 수 없거나 보유 실로 대체할 때, 100g당 미터(m/100g) 환산과 2합·모헤어 합사 계산, 섬유 특성 보정법을 정리합니다.",
-    publishedAt: "2026-11-18",
+    publishedAt: "2026-12-09",
     updatedAt: "2026-12-09",
-    readingMinutes: 9,
     sections: [
       {
         heading: "1단계: 굵기 이름 대신 m/100g 숫자로 정규화하기",
@@ -766,9 +747,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "매직루프 · 경사뜨기",
     description:
       "작은 원통을 깔끔하게 뜨는 매직루프의 래더링(Laddering) 방지 팁과, 넥라인·어깨 입체감을 살리는 독일식 경사뜨기(GSR) 실전 요령입니다.",
-    publishedAt: "2026-12-01",
+    publishedAt: "2026-12-09",
     updatedAt: "2026-12-09",
-    readingMinutes: 8,
     sections: [
       {
         heading: "매직루프에서 경계선 벌어짐(Laddering) 줄이는 법",
@@ -800,7 +780,6 @@ export const GUIDES: GuideArticle[] = [
       "게이지가 조금 달라도 목에 감으면 되는 목도리입니다. 12월에 바로 시작할 수 있도록 코 수, 길이, 끝맺음만 정리했습니다.",
     publishedAt: "2026-12-09",
     updatedAt: "2026-12-09",
-    readingMinutes: 8,
     sections: [
       {
         heading: "목도리는 사이즈가 너그럽습니다",
@@ -838,9 +817,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "케이블 한 줄",
     description:
       "스웨터 전체에 케이블을 넣기 전에, 한 줄만 넘기는 연습입니다. 왼쪽과 오른쪽 교차, 단 간격, 보조 바늘을 다루는 순서를 적었습니다.",
-    publishedAt: "2026-12-11",
+    publishedAt: "2026-12-09",
     updatedAt: "2026-12-11",
-    readingMinutes: 8,
     sections: [
       {
         heading: "케이블은 코의 순서를 바꾸는 일입니다",
@@ -878,9 +856,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "겨울 실 고르기",
     description:
       "같은 굵기라도 울, 알파카, 아크릴은 따뜻함과 간지러움이 다릅니다. 목과 손목에 닿는 겨울 작품 기준으로 실을 고르는 순서를 적었습니다.",
-    publishedAt: "2026-12-13",
+    publishedAt: "2026-12-09",
     updatedAt: "2026-12-13",
-    readingMinutes: 8,
     sections: [
       {
         heading: "숫자는 맞는데 목이 가려울 수 있습니다",
@@ -918,9 +895,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "가디건 단추",
     description:
       "단추는 마지막에 다는 장식이 아니라, 앞단의 무게와 간격을 정하는 부자재입니다. 호수, 간격, 실로 다는 순서를 정리했습니다.",
-    publishedAt: "2026-12-15",
+    publishedAt: "2026-12-09",
     updatedAt: "2026-12-15",
-    readingMinutes: 8,
     sections: [
       {
         heading: "단추는 구멍이 정한 크기 안에 있습니다",
@@ -958,9 +934,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "선물 핸드워머",
     description:
       "손가락 끝까지 뜨지 않아도 되는 겨울 소품입니다. 손목 둘레, 엄지 구멍, 길이만 정하면 연말 선물 한 켤레가 됩니다.",
-    publishedAt: "2026-12-17",
-    updatedAt: "2026-12-17",
-    readingMinutes: 8,
+    publishedAt: "2026-12-09",
+    updatedAt: "2026-12-09",
     sections: [
       {
         heading: "장갑보다 짧고, 목도리보다 빨리 끝납니다",
@@ -998,9 +973,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "파우치 지퍼",
     description:
       "코바늘 파우치가 형태를 갖춰도, 입구가 벌어지면 소품이 새어 나옵니다. 지퍼 길이와 종류를 고르고, 뜨개천에 다는 순서를 정리했습니다.",
-    publishedAt: "2026-12-19",
-    updatedAt: "2026-12-19",
-    readingMinutes: 8,
+    publishedAt: "2026-12-09",
+    updatedAt: "2026-12-09",
     sections: [
       {
         heading: "지퍼는 입구보다 조금 짧게 고릅니다",
@@ -1038,9 +1012,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "겨울 비니",
     description:
       "모자는 가슴둘레 대신 머리 둘레 하나로 시작합니다. 통으로 뜨고, 정수리에서만 줄이면 12월 안에 쓸 수 있는 비니가 됩니다.",
-    publishedAt: "2026-12-21",
-    updatedAt: "2026-12-21",
-    readingMinutes: 8,
+    publishedAt: "2026-12-09",
+    updatedAt: "2026-12-09",
     sections: [
       {
         heading: "둘레가 맞으면 모자는 앉습니다",
@@ -1078,9 +1051,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "코 주워 올리기",
     description:
       "앞단을 따로 떠서 꿰매면 두꺼운 선이 남습니다. 몸판 가장자리에서 코를 주워 올리면 단추단이 옷과 한 장으로 이어집니다.",
-    publishedAt: "2026-12-23",
-    updatedAt: "2026-12-23",
-    readingMinutes: 8,
+    publishedAt: "2026-12-09",
+    updatedAt: "2026-12-09",
     sections: [
       {
         heading: "주워 올리기는 가장자리에 새 코를 심는 일입니다",
@@ -1118,9 +1090,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "트리 장식 볼",
     description:
       "장식 볼은 사이즈가 자유롭고 하루 안에 끝납니다. 잔실, 솜, 리본만 있으면 트리에 달 작은 온기를 만들 수 있습니다.",
-    publishedAt: "2026-12-25",
-    updatedAt: "2026-12-25",
-    readingMinutes: 8,
+    publishedAt: "2026-12-09",
+    updatedAt: "2026-12-09",
     sections: [
       {
         heading: "잔실이 트리의 색이 됩니다",
@@ -1158,9 +1129,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "두 색 날림",
     description:
       "한 단에 실 두 개를 번갈아 쓰면 작은 겨울 무늬가 생깁니다. 날림 실의 길이, 잡는 손, 무늬의 시작을 모자나 소매 단에서 연습하는 순서를 적었습니다.",
-    publishedAt: "2026-12-27",
-    updatedAt: "2026-12-27",
-    readingMinutes: 9,
+    publishedAt: "2026-12-09",
+    updatedAt: "2026-12-09",
     sections: [
       {
         heading: "두 색은 한 단에 같이 있습니다",
@@ -1198,9 +1168,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "미완 목도리 끝내기",
     description:
       "바구니에 남은 겨울 목도리를 새 도안으로 바꾸기 전에, 오늘 끝낼 수 있는 일만 골랐습니다. 길이 확인, 코막음, 실 끝 정리입니다.",
-    publishedAt: "2026-12-29",
-    updatedAt: "2026-12-29",
-    readingMinutes: 8,
+    publishedAt: "2026-12-09",
+    updatedAt: "2026-12-09",
     sections: [
       {
         heading: "새 실을 사기 전에 바늘에 걸린 것을 봅니다",
@@ -1238,9 +1207,8 @@ export const GUIDES: GuideArticle[] = [
     shortTitle: "세 바늘 코막음",
     description:
       "앞판과 뒷판의 어깨 코를 포개어 한 번에 막으면, 꿰매는 솔기 없이 어깨선이 생깁니다. 겨울 가디건을 여미기 전에 익혀 둘 마무리를 정리했습니다.",
-    publishedAt: "2026-12-31",
-    updatedAt: "2026-12-31",
-    readingMinutes: 8,
+    publishedAt: "2026-12-09",
+    updatedAt: "2026-12-09",
     sections: [
       {
         heading: "세 바늘은 포갠 코를 같이 막는 일입니다",
@@ -1280,7 +1248,6 @@ export const GUIDES: GuideArticle[] = [
       "뜨개의 첫 줄은 바늘에 코를 올리는 일입니다. 매듭 하나와 엄지로 잡는 코 올리기만 익히면, 목도리의 첫 단을 시작할 수 있습니다.",
     publishedAt: "2026-12-11",
     updatedAt: "2026-12-11",
-    readingMinutes: 8,
     sections: [
       {
         heading: "시작은 매듭 하나입니다",
@@ -1320,7 +1287,6 @@ export const GUIDES: GuideArticle[] = [
       "두 코를 한 코로 줄일 때, 포개는 방향이 선의 기울기를 정합니다. 두 코 포개기와 걸쳐 포개기를 짝으로 두면 양쪽 가장자리가 한쪽으로 쓰러지지 않습니다.",
     publishedAt: "2026-12-13",
     updatedAt: "2026-12-13",
-    readingMinutes: 8,
     sections: [
       {
         heading: "줄임은 코가 쓰러지는 방향입니다",
@@ -1360,7 +1326,6 @@ export const GUIDES: GuideArticle[] = [
       "코막음은 바늘 위의 코를 내려 가장자리를 닫는 일입니다. 사슬을 천과 같은 너비로 늘릴 수 있으면, 목도리나 모자가 오므라들지 않습니다.",
     publishedAt: "2026-12-15",
     updatedAt: "2026-12-15",
-    readingMinutes: 8,
     sections: [
       {
         heading: "코막음은 가장자리를 닫는 일입니다",
@@ -1402,12 +1367,13 @@ export const getGuideBySlug = (slug: string) => {
 };
 
 /**
- * 사이트맵·목록에 쓰는 가이드 전체를 반환한다.
+ * 사이트맵·목록에 쓰는 가이드 전체를 올린 날짜 최신순으로 반환한다.
+ * 같은 날 올린 글은 배열에서 뒤에 있는 글(나중에 추가한 글)이 먼저 온다.
  */
 export const getAllGuides = () => {
-  return [...GUIDES].sort((left, right) =>
-    right.publishedAt.localeCompare(left.publishedAt)
-  );
+  return [...GUIDES]
+    .reverse()
+    .sort((left, right) => right.publishedAt.localeCompare(left.publishedAt));
 };
 
 const FEATURED_GUIDE_SLUGS = [

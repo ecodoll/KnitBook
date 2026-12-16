@@ -4,6 +4,7 @@ import { BookOpen, Layers, NotebookPen, Scissors } from "lucide-react";
 import ContentAd from "@/components/adsense/ContentAd";
 import LandingHeroVisual from "@/components/site/LandingHeroVisual";
 import { getGuideHeroFigure } from "@/lib/knitbook/guide-images";
+import { formatGuideDate } from "@/lib/knitbook/guide-meta";
 import { getAllGuides, getFeaturedGuides } from "@/lib/knitbook/guides";
 import {
   LANDING_AUDIENCE,
@@ -182,9 +183,12 @@ const LandingPage = () => {
                       <span className="mx-1.5 text-muted-foreground" aria-hidden>
                         ·
                       </span>
-                      <span className="font-normal text-muted-foreground">
-                        {guide.readingMinutes}분 읽기
-                      </span>
+                      <time
+                        dateTime={guide.publishedAt}
+                        className="font-normal text-muted-foreground"
+                      >
+                        {formatGuideDate(guide.publishedAt)} 올림
+                      </time>
                     </p>
                     <p className="mt-2 font-heading text-base font-semibold leading-6 text-foreground">
                       {guide.title}
@@ -211,9 +215,12 @@ const LandingPage = () => {
                     <span className="text-sm font-medium text-foreground">
                       {guide.title}
                     </span>
-                    <span className="shrink-0 text-xs text-muted-foreground">
-                      {guide.readingMinutes}분
-                    </span>
+                    <time
+                      dateTime={guide.publishedAt}
+                      className="shrink-0 text-xs text-muted-foreground"
+                    >
+                      {formatGuideDate(guide.publishedAt)}
+                    </time>
                   </Link>
                 </li>
               ))}
