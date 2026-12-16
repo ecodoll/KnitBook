@@ -198,6 +198,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "린넨 위에 나무 바늘과 크림색 겉뜨기 스와치",
     "줄임의 기울기는 두 코를 포개는 손이 정합니다. 평평한 겉뜨기 위에서 방향을 먼저 확인하면 됩니다."
   ),
+  "easy-bind-off": hero(
+    "easy-bind-off-hero.jpg",
+    "린넨 위에 코막음 사슬이 보이는 크림색 스와치와 나무 바늘",
+    "코막음의 사슬은 천과 비슷한 너비로 늘어나야 합니다. 당겨도 따라오지 않으면 너무 조인 것입니다."
+  ),
   "three-needle-bind-off": hero(
     "three-needle-bind-off-hero.jpg",
     "세 개의 나무 바늘이 세이지 그린 어깨 조각을 맞붙인 모습",
