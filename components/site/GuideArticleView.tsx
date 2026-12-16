@@ -6,6 +6,7 @@ import {
   getGuideSectionFigure,
 } from "@/lib/knitbook/guide-images";
 import {
+  formatGuideDate,
   getGuideCategory,
   getGuideLevel,
   getRelatedGuides,
@@ -42,7 +43,9 @@ const GuideArticleView = ({ guide }: GuideArticleViewProps) => {
             {GUIDE_LEVEL_LABELS[getGuideLevel(guide.slug)]}
           </Badge>
           <span aria-hidden>·</span>
-          <span>{guide.readingMinutes}분 읽기</span>
+          <time dateTime={guide.publishedAt}>
+            {formatGuideDate(guide.publishedAt)} 올림
+          </time>
         </div>
         <h1 className="font-heading text-3xl font-semibold tracking-tight text-foreground">
           {guide.title}
@@ -50,12 +53,13 @@ const GuideArticleView = ({ guide }: GuideArticleViewProps) => {
         <p className="text-base leading-7 text-muted-foreground">
           {guide.description}
         </p>
-        <p className="text-xs text-muted-foreground">
-          발행 {guide.publishedAt}
-          {guide.updatedAt !== guide.publishedAt
-            ? ` · 수정 ${guide.updatedAt}`
-            : null}
-        </p>
+        {guide.updatedAt !== guide.publishedAt ? (
+          <p className="text-xs text-muted-foreground">
+            수정 <time dateTime={guide.updatedAt}>
+              {formatGuideDate(guide.updatedAt)}
+            </time>
+          </p>
+        ) : null}
       </header>
 
       {hero ? <GuideFigure figure={hero} priority /> : null}
@@ -135,9 +139,12 @@ const GuideArticleView = ({ guide }: GuideArticleViewProps) => {
                   <span className="text-sm font-medium text-foreground">
                     {item.title}
                   </span>
-                  <span className="shrink-0 text-xs text-muted-foreground">
-                    {item.readingMinutes}분
-                  </span>
+                  <time
+                    dateTime={item.publishedAt}
+                    className="shrink-0 text-xs text-muted-foreground"
+                  >
+                    {formatGuideDate(item.publishedAt)}
+                  </time>
                 </Link>
               </li>
             ))}

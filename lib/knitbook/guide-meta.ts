@@ -97,6 +97,14 @@ const GUIDE_LEVEL_MAP: Record<string, GuideLevel> = {
 };
 
 /**
+ * "YYYY-MM-DD" 날짜 문자열을 "YYYY년 M월 D일" 형태로 바꾼다.
+ */
+export const formatGuideDate = (isoDate: string): string => {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return `${year}년 ${month}월 ${day}일`;
+};
+
+/**
  * 가이드 슬러그에 해당하는 난이도를 반환한다.
  */
 export const getGuideLevel = (slug: string): GuideLevel => {
