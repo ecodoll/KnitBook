@@ -208,6 +208,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "세 개의 나무 바늘이 세이지 그린 어깨 조각을 맞붙인 모습",
     "앞판과 뒷판의 어깨 코를 포개고, 세 번째 바늘로 같이 막습니다."
   ),
+  "set-in-sleeve": hero(
+    "set-in-sleeve-hero.jpg",
+    "린넨 위에서 핀으로 고정한 세이지 그린 소매산과 암홀 가장자리, 이음선을 꿰매는 바늘",
+    "핀으로 먼저 자리를 나누고, 한 구간씩 가장자리 한 코 안쪽을 따라 꿰맵니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {

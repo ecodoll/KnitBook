@@ -41,6 +41,7 @@ const GUIDE_CATEGORY_MAP: Record<string, GuideCategory> = {
   "two-color-floats": "pattern",
   "finish-unfinished-scarf": "project",
   "three-needle-bind-off": "pattern",
+  "set-in-sleeve": "project",
 };
 
 const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
@@ -74,6 +75,7 @@ const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
   "two-color-floats": ["yarn", "needles"],
   "finish-unfinished-scarf": ["yarn", "needles"],
   "three-needle-bind-off": ["needles", "abbreviations"],
+  "set-in-sleeve": ["needles", "gauge"],
 };
 
 export type GuideLevel = "beginner" | "intermediate";
@@ -94,6 +96,7 @@ const GUIDE_LEVEL_MAP: Record<string, GuideLevel> = {
   "pick-up-button-band": "intermediate",
   "two-color-floats": "intermediate",
   "three-needle-bind-off": "intermediate",
+  "set-in-sleeve": "intermediate",
 };
 
 /**
