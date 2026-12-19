@@ -42,6 +42,7 @@ const GUIDE_CATEGORY_MAP: Record<string, GuideCategory> = {
   "finish-unfinished-scarf": "project",
   "three-needle-bind-off": "pattern",
   "set-in-sleeve": "project",
+  "join-new-yarn": "yarn",
 };
 
 const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
@@ -76,6 +77,7 @@ const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
   "finish-unfinished-scarf": ["yarn", "needles"],
   "three-needle-bind-off": ["needles", "abbreviations"],
   "set-in-sleeve": ["needles", "gauge"],
+  "join-new-yarn": ["yarn", "needles"],
 };
 
 export type GuideLevel = "beginner" | "intermediate";
