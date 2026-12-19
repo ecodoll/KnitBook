@@ -213,6 +213,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "린넨 위에서 핀으로 고정한 세이지 그린 소매산과 암홀 가장자리, 이음선을 꿰매는 바늘",
     "핀으로 먼저 자리를 나누고, 한 구간씩 가장자리 한 코 안쪽을 따라 꿰맵니다."
   ),
+  "join-new-yarn": hero(
+    "join-new-yarn-hero.jpg",
+    "린넨 위 크림색 스와치와 새 실뭉치, 가장자리에서 이어 둘 두 실 끝",
+    "타래가 끝나기 전에 가장자리에서 새 실을 잇습니다. 매듭 없이 두고, 끝은 나중에 넣으면 됩니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
