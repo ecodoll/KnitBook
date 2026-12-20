@@ -4,6 +4,7 @@ import GuideArticleView from "@/components/site/GuideArticleView";
 import { getGuideHeroFigure } from "@/lib/knitbook/guide-images";
 import { getAllGuides, getGuideBySlug } from "@/lib/knitbook/guides";
 import { withPublicCanonical } from "@/lib/knitbook/public-metadata";
+import { getPageUrl, SITE_NAME } from "@/lib/knitbook/site";
 
 type GuideDetailPageProps = PageProps<"/guides/[slug]">;
 
@@ -71,7 +72,41 @@ const GuideDetailPage = async ({ params }: GuideDetailPageProps) => {
     notFound();
   }
 
-  return <GuideArticleView guide={guide} />;
+  const hero = getGuideHeroFigure(guide.slug);
+  const pageUrl = getPageUrl(`/guides/${guide.slug}`);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.description,
+    datePublished: guide.publishedAt,
+    dateModified: guide.updatedAt,
+    inLanguage: "ko-KR",
+    mainEntityOfPage: pageUrl,
+    author: {
+      "@type": "Organization",
+      name: SITE_NAME,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+    },
+    ...(hero
+      ? {
+          image: [getPageUrl(hero.src)],
+        }
+      : {}),
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <GuideArticleView guide={guide} />
+    </>
+  );
 };
 
 export default GuideDetailPage;

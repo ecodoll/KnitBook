@@ -6,7 +6,11 @@ import { getPageUrl } from "@/lib/knitbook/site";
  * 공개 페이지만 사이트맵에 넣어 크롤러가 따라오게 한다.
  */
 const sitemap = (): MetadataRoute.Sitemap => {
-  const lastModified = new Date("2026-09-15");
+  const guides = getAllGuides();
+  const latestGuideDate = guides.reduce((latest, guide) => {
+    return guide.updatedAt > latest ? guide.updatedAt : latest;
+  }, "2026-09-15");
+  const lastModified = new Date(latestGuideDate);
 
   const staticPaths = [
     { path: "/", changeFrequency: "weekly" as const, priority: 1 },
@@ -29,7 +33,7 @@ const sitemap = (): MetadataRoute.Sitemap => {
     priority: entry.priority,
   })) satisfies MetadataRoute.Sitemap;
 
-  const guideEntries = getAllGuides().map((guide) => ({
+  const guideEntries = guides.map((guide) => ({
     url: getPageUrl(`/guides/${guide.slug}`),
     lastModified: new Date(guide.updatedAt),
     changeFrequency: "monthly" as const,

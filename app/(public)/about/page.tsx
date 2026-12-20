@@ -37,9 +37,45 @@ const AboutPage = () => {
         </p>
         <p className="text-sm leading-7 text-muted-foreground">
           커뮤니티나 도안 판매가 아니라, 내가 가진 자료를 안전하게 보관하는
-          개인 기록장이 먼저입니다. 홈과 가이드 목록의 공개 글은 서비스를 처음
-          만나는 분과 검색·광고 심사를 위해 로그인 없이 읽을 수 있도록 열어
-          두었습니다.
+          개인 기록장이 먼저입니다. 공개 가이드와 계산기는 가입하기 전에도
+          작품을 준비하고 고칠 수 있도록 로그인 없이 열어 두었습니다. 올린
+          도안과 사진은 다른 회원에게 보이지 않습니다.
+        </p>
+      </section>
+
+      <section className="space-y-3">
+        <h2 className="font-heading text-xl font-semibold">가이드를 쓰는 기준</h2>
+        <p className="text-sm leading-7 text-muted-foreground">
+          공개 가이드는 특정 브랜드의 실이나 바늘을 권하지 않습니다. 손으로
+          따라 할 수 있는 순서, 자주 생기는 실수, 끝내기 전에 확인할 숫자를
+          적습니다. 도안이 다른 코 수나 다른 기법을 지정하면 그 도안이
+          우선입니다. 글의 내용은 뜨개 연습과 기록에 쓰는 일반적인 방법이며,
+          개인 작품의 결과를 보장하지는 않습니다.
+        </p>
+        <p className="text-sm leading-7 text-muted-foreground">
+          틀린 단수, 헷갈리는 설명, 빠진 주의 사항이 보이면{" "}
+          <Link
+            href="/contact"
+            className="text-foreground underline-offset-4 hover:underline"
+          >
+            문의
+          </Link>
+          로 알려 주세요. 확인한 내용은 해당 글의 수정일에 반영합니다. 가이드
+          목록은{" "}
+          <Link
+            href="/guides"
+            className="text-foreground underline-offset-4 hover:underline"
+          >
+            뜨개 가이드
+          </Link>
+          에서, 계산과 변환은{" "}
+          <Link
+            href="/tools"
+            className="text-foreground underline-offset-4 hover:underline"
+          >
+            뜨개 도구
+          </Link>
+          에서 볼 수 있습니다.
         </p>
       </section>
 
@@ -48,6 +84,7 @@ const AboutPage = () => {
         <ul className="list-disc space-y-1 pl-5 text-sm leading-7 text-muted-foreground">
           <li>서비스명: {SITE_NAME}</li>
           <li>운영 형태: 개인이 운영하는 웹 서비스</li>
+          <li>가이드 작성: KnitBook 편집</li>
           <li>
             연락처:{" "}
             <a
@@ -63,7 +100,7 @@ const AboutPage = () => {
               href="/contact"
               className="text-foreground underline-offset-4 hover:underline"
             >
-              /contact
+              문의하기
             </Link>
           </li>
         </ul>
