@@ -37,9 +37,7 @@ const SiteHeader = async () => {
               variant="ghost"
               size="sm"
               className={
-                link.href === "/guides" || link.href === "/tools"
-                  ? undefined
-                  : "hidden sm:inline-flex"
+                link.href === "/contact" ? "hidden sm:inline-flex" : undefined
               }
               render={<Link href={link.href} />}
             >

@@ -53,13 +53,20 @@ const GuideArticleView = ({ guide }: GuideArticleViewProps) => {
         <p className="text-base leading-7 text-muted-foreground">
           {guide.description}
         </p>
-        {guide.updatedAt !== guide.publishedAt ? (
-          <p className="text-xs text-muted-foreground">
-            수정 <time dateTime={guide.updatedAt}>
-              {formatGuideDate(guide.updatedAt)}
-            </time>
-          </p>
-        ) : null}
+        <p className="text-xs text-muted-foreground">
+          KnitBook 편집
+          {guide.updatedAt !== guide.publishedAt ? (
+            <>
+              <span className="mx-1.5" aria-hidden>
+                ·
+              </span>
+              수정{" "}
+              <time dateTime={guide.updatedAt}>
+                {formatGuideDate(guide.updatedAt)}
+              </time>
+            </>
+          ) : null}
+        </p>
       </header>
 
       {hero ? <GuideFigure figure={hero} priority /> : null}
@@ -151,6 +158,24 @@ const GuideArticleView = ({ guide }: GuideArticleViewProps) => {
           </ul>
         </section>
       ) : null}
+
+      <aside className="space-y-2 rounded-xl border border-border bg-card px-4 py-4">
+        <h2 className="font-heading text-base font-semibold text-foreground">
+          이 글을 읽을 때
+        </h2>
+        <p className="text-sm leading-7 text-muted-foreground">
+          여기 적은 순서와 숫자는 일반적인 손뜨개 기준입니다. 도안이 다른 코
+          수, 바늘, 기법을 지정하면 도안을 따르세요. 설명이 헷갈리거나 틀린
+          곳이 보이면{" "}
+          <Link
+            href="/contact"
+            className="text-foreground underline-offset-4 hover:underline"
+          >
+            문의
+          </Link>
+          로 알려 주시면 확인한 뒤 수정일에 반영합니다.
+        </p>
+      </aside>
 
       <ContentAd slot="guide" className="py-2" />
     </article>

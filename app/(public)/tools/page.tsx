@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Calculator, Ruler, BookText, Scale } from "lucide-react";
 import ContentAd from "@/components/adsense/ContentAd";
+import { withPublicCanonical } from "@/lib/knitbook/public-metadata";
 import { PUBLIC_TOOLS } from "@/lib/knitbook/tools-data";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -11,11 +12,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPublicCanonical("/tools", {
   title: "뜨개 도구 · 계산기",
   description:
     "로그인 없이 바로 쓰는 게이지 계산기, 필요 실 계산기, 바늘 호수 변환표, 영문 뜨개 약어 사전입니다.",
-};
+});
 
 const TOOL_ICONS = {
   gauge: Calculator,
@@ -37,6 +38,12 @@ const ToolsPage = () => {
         <p className="text-base leading-7 text-muted-foreground">
           회원가입이나 로그인 없이 바로 쓸 수 있는 뜨개 계산기와 참고표입니다.
           도안을 고르거나 실을 주문하기 전에 필요한 숫자를 빠르게 확인해 보세요.
+        </p>
+        <p className="text-sm leading-7 text-muted-foreground">
+          계산 결과는 입력한 게이지와 실 길이를 바탕으로 한 출발점입니다. 스와치를
+          세탁해 다시 잰 숫자, 도안이 지정한 바늘, 실제 타래의 라벨이 계산보다
+          우선합니다. 각 도구 페이지에는 무엇을 입력하는지와, 결과를 작품에
+          옮길 때 확인할 점을 함께 적어 두었습니다.
         </p>
       </header>
 

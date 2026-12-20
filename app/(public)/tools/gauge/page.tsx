@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContentAd from "@/components/adsense/ContentAd";
 import GaugeCalculator from "@/components/site/tools/GaugeCalculator";
+import { withPublicCanonical } from "@/lib/knitbook/public-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPublicCanonical("/tools/gauge", {
   title: "게이지·코수/단수 계산기",
   description:
     "10cm 게이지로 목표 너비와 길이에 필요한 코수·단수를 계산하고 도안 게이지와의 오차를 비교합니다.",
-};
+});
 
 /**
  * 공개 게이지·코수/단수 계산기 페이지다.
@@ -37,6 +38,26 @@ const GaugeToolPage = () => {
       </header>
 
       <GaugeCalculator />
+
+      <section className="space-y-3">
+        <h2 className="font-heading text-xl font-semibold text-foreground">
+          입력한 숫자가 뜻하는 것
+        </h2>
+        <p className="text-sm leading-7 text-muted-foreground">
+          내 게이지 코수가 10cm에 20코이고 목표 너비가 50cm라면, 필요한 코수는
+          20 × 5 = 100코입니다. 단수도 같은 방식으로 10cm당 단 수에 목표 길이의
+          10cm 개수를 곱합니다. 도안 권장 코수를 함께 넣으면, 내 손이 도안보다
+          촘촘한지 헐거운지를 너비 비율로 보여 줍니다.
+        </p>
+        <p className="text-sm leading-7 text-muted-foreground">
+          예를 들어 도안은 10cm에 22코인데 내 스와치가 20코라면, 도안 코 수
+          그대로 떴을 때 너비는 약 10% 커집니다. 완성 가슴둘레가 100cm인
+          스웨터라면 약 110cm가 될 수 있습니다. 이때는 바늘을 한 호수 줄여
+          스와치를 다시 뜨거나, 도안에서 한 사이즈 작은 코 수를 고르는 쪽을
+          비교해 보세요. 계산기는 반올림한 코 수를 보여 주므로, 고무단이나
+          무늬 반복이 있으면 그 배수에 맞게 다시 조정해야 합니다.
+        </p>
+      </section>
 
       <section className="space-y-3">
         <h2 className="font-heading text-xl font-semibold text-foreground">

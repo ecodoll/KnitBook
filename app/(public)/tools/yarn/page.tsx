@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContentAd from "@/components/adsense/ContentAd";
 import YarnCalculator from "@/components/site/tools/YarnCalculator";
+import { withPublicCanonical } from "@/lib/knitbook/public-metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPublicCanonical("/tools/yarn", {
   title: "필요 실(볼·미터) 계산기",
   description:
     "도안 총 미터(또는 야드)와 사용할 실 1볼의 길이로 여유분 포함 필요한 볼 수와 총 무게를 계산합니다.",
-};
+});
 
 /**
  * 공개 필요 실(볼·미터) 계산기 페이지다.
@@ -36,6 +37,25 @@ const YarnToolPage = () => {
       </header>
 
       <YarnCalculator />
+
+      <section className="space-y-3">
+        <h2 className="font-heading text-xl font-semibold text-foreground">
+          볼 수보다 총 미터를 먼저 봅니다
+        </h2>
+        <p className="text-sm leading-7 text-muted-foreground">
+          도안이 지정 실 9볼만 적어 두었다면, 한 볼의 미터를 곱해 총 미터로
+          바꿉니다. 한 볼이 115m이면 9 × 115 = 1,035m입니다. 대용 실이 한 볼에
+          200m라면 1,035 ÷ 200 = 5.175이므로, 올림하면 6볼이 필요합니다. 무게가
+          같아도 한 볼의 미터가 다르면 필요한 볼 수가 달라집니다.
+        </p>
+        <p className="text-sm leading-7 text-muted-foreground">
+          여유분은 소매를 길게 하거나 게이지가 조금 헐거워질 때를 위한
+          몫입니다. 스웨터처럼 면적이 넓은 작품은 10% 안팎을 더하는 경우가
+          많습니다. 계산 결과에 여유분이 포함되어 있어도, 같은 색의 다른 LOT를
+          섞으면 몸판에 단차가 보일 수 있으니 가능하면 한 번에 준비하세요. 대용
+          실의 미터 환산은 대용 실 치환 글에서 이어서 볼 수 있습니다.
+        </p>
+      </section>
 
       <section className="space-y-3">
         <h2 className="font-heading text-xl font-semibold text-foreground">
@@ -76,6 +96,14 @@ const YarnToolPage = () => {
               className="text-primary underline-offset-4 hover:underline"
             >
               집에 쌓인 실을 죄책감 없이 정리하는 순서 →
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/guides/yarn-substitution-math"
+              className="text-primary underline-offset-4 hover:underline"
+            >
+              대용 실 치환 실전: m/100g, 합사, 섬유 드레이프 계산법 →
             </Link>
           </li>
         </ul>
