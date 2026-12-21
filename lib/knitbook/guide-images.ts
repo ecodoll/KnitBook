@@ -218,6 +218,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "린넨 위 크림색 스와치와 새 실뭉치, 가장자리에서 이어 둘 두 실 끝",
     "타래가 끝나기 전에 가장자리에서 새 실을 잇습니다. 매듭 없이 두고, 끝은 나중에 넣으면 됩니다."
   ),
+  "horizontal-buttonhole": hero(
+    "horizontal-buttonhole-hero.jpg",
+    "린넨 위에 수평 단추구멍이 열린 세이지 그린 앞단과 단추, 나무 바늘",
+    "한 단에서 코를 막고 다음 단에서 다시 올리면, 구멍이 옆으로 벌어집니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
