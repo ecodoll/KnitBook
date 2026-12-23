@@ -223,6 +223,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "린넨 위에 수평 단추구멍이 열린 세이지 그린 앞단과 단추, 나무 바늘",
     "한 단에서 코를 막고 다음 단에서 다시 올리면, 구멍이 옆으로 벌어집니다."
   ),
+  "stitch-markers": hero(
+    "stitch-markers-hero.jpg",
+    "린넨 위 세이지 그린 스와치에 잠금 마커와 고리 마커가 꽂힌 모습",
+    "열 코와 열 단만 표시해 두면, 코와 단을 처음부터 다시 세지 않아도 됩니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
