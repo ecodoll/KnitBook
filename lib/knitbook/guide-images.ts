@@ -228,6 +228,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "린넨 위 세이지 그린 스와치에 잠금 마커와 고리 마커가 꽂힌 모습",
     "열 코와 열 단만 표시해 두면, 코와 단을 처음부터 다시 세지 않아도 됩니다."
   ),
+  "slip-stitch-texture": hero(
+    "slip-stitch-texture-hero.jpg",
+    "린넨 위에 짧은 가로 막대가 보이는 세이지 그린 슬립 스티치 스와치와 나무 바늘",
+    "코를 뜨지 않고 넘기면, 같은 색 실이 짧은 막대로 남아 무늬가 됩니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
