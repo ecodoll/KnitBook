@@ -228,6 +228,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "린넨 위 세이지 그린 스와치에 잠금 마커와 고리 마커가 꽂힌 모습",
     "열 코와 열 단만 표시해 두면, 코와 단을 처음부터 다시 세지 않아도 됩니다."
   ),
+  "even-tension": hero(
+    "even-tension-hero.jpg",
+    "린넨 위에서 세이지 그린 실을 검지에 걸고 나무 바늘로 뜨는 두 손",
+    "실이 지나는 손가락을 정해 두면, 한 코씩 같은 힘으로 뜨기 쉬워집니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
