@@ -45,6 +45,7 @@ const GUIDE_CATEGORY_MAP: Record<string, GuideCategory> = {
   "join-new-yarn": "yarn",
   "horizontal-buttonhole": "pattern",
   "stitch-markers": "beginner",
+  "slip-stitch-texture": "pattern",
   "even-tension": "beginner",
 };
 
@@ -83,6 +84,7 @@ const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
   "join-new-yarn": ["yarn", "needles"],
   "horizontal-buttonhole": ["needles", "abbreviations"],
   "stitch-markers": ["needles"],
+  "slip-stitch-texture": ["needles", "abbreviations"],
   "even-tension": ["needles", "yarn"],
 };
 
@@ -106,6 +108,7 @@ const GUIDE_LEVEL_MAP: Record<string, GuideLevel> = {
   "three-needle-bind-off": "intermediate",
   "set-in-sleeve": "intermediate",
   "horizontal-buttonhole": "intermediate",
+  "slip-stitch-texture": "intermediate",
 };
 
 /**
