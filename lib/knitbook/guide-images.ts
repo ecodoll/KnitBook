@@ -233,6 +233,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "린넨 위에 짧은 가로 막대가 보이는 세이지 그린 슬립 스티치 스와치와 나무 바늘",
     "코를 뜨지 않고 넘기면, 같은 색 실이 짧은 막대로 남아 무늬가 됩니다."
   ),
+  "even-tension": hero(
+    "even-tension-hero.jpg",
+    "린넨 위에서 세이지 그린 실을 검지에 걸고 나무 바늘로 뜨는 두 손",
+    "실이 지나는 손가락을 정해 두면, 한 코씩 같은 힘으로 뜨기 쉬워집니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
