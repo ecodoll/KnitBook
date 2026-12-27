@@ -45,6 +45,7 @@ const GUIDE_CATEGORY_MAP: Record<string, GuideCategory> = {
   "join-new-yarn": "yarn",
   "horizontal-buttonhole": "pattern",
   "stitch-markers": "beginner",
+  "even-tension": "beginner",
 };
 
 const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
@@ -82,6 +83,7 @@ const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
   "join-new-yarn": ["yarn", "needles"],
   "horizontal-buttonhole": ["needles", "abbreviations"],
   "stitch-markers": ["needles"],
+  "even-tension": ["needles", "yarn"],
 };
 
 export type GuideLevel = "beginner" | "intermediate";
