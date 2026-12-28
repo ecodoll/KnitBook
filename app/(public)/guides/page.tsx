@@ -3,6 +3,29 @@ import Link from "next/link";
 import GuideList from "@/components/site/GuideList";
 import { withPublicCanonical } from "@/lib/knitbook/public-metadata";
 
+const START_HERE = [
+  {
+    href: "/guides/beginner-kit",
+    title: "처음이라면 준비물부터",
+    description: "첫 작품에 필요한 것과 아직 사지 않아도 되는 것을 나눕니다.",
+  },
+  {
+    href: "/guides/cast-on-first-stitches",
+    title: "첫 코를 올리는 법",
+    description: "매듭과 엄지 코 올리기로 밑단이 조이지 않게 시작합니다.",
+  },
+  {
+    href: "/guides/gauge-swatch",
+    title: "게이지가 안 맞을 때",
+    description: "스와치를 뜨고 재고, 바늘을 바꿀지 판단하는 순서입니다.",
+  },
+  {
+    href: "/guides/read-yarn-label",
+    title: "실을 사기 전에",
+    description: "라벨의 무게, 길이, 바늘, LOT만 읽어도 추가 구매가 쉬워집니다.",
+  },
+] as const;
+
 export const metadata: Metadata = withPublicCanonical("/guides", {
   title: "뜨개 가이드",
   description:
@@ -14,7 +37,7 @@ export const metadata: Metadata = withPublicCanonical("/guides", {
  */
 const GuidesPage = () => {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <header className="space-y-3">
         <h1 className="font-heading text-3xl font-semibold tracking-tight">
           뜨개 가이드
@@ -44,7 +67,46 @@ const GuidesPage = () => {
           기준이며, 도안이 다른 방법을 지정하면 도안을 따릅니다.
         </p>
       </header>
-      <GuideList />
+
+      <section aria-labelledby="start-here-heading" className="space-y-3">
+        <h2
+          id="start-here-heading"
+          className="font-heading text-xl font-semibold text-foreground"
+        >
+          처음이라면 이 순서로
+        </h2>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {START_HERE.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="block h-full rounded-xl border border-border bg-card px-4 py-4 transition-colors hover:bg-muted/60"
+              >
+                <p className="font-heading text-base font-semibold text-foreground">
+                  {item.title}
+                </p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {item.description}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="all-guides-heading" className="space-y-3">
+        <h2
+          id="all-guides-heading"
+          className="font-heading text-xl font-semibold text-foreground"
+        >
+          전체 가이드
+        </h2>
+        <p className="text-sm leading-7 text-muted-foreground">
+          입문, 실, 도안, 작품 기록으로 나눠 볼 수 있습니다. 글마다 따라 하는
+          순서와 확인할 숫자를 적어 두었습니다.
+        </p>
+        <GuideList />
+      </section>
     </div>
   );
 };

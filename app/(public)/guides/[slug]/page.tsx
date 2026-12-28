@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GuideArticleView from "@/components/site/GuideArticleView";
+import { attachGuideDetails } from "@/lib/knitbook/guide-details";
 import { getGuideHeroFigure } from "@/lib/knitbook/guide-images";
 import { getAllGuides, getGuideBySlug } from "@/lib/knitbook/guides";
 import { withPublicCanonical } from "@/lib/knitbook/public-metadata";
@@ -28,13 +29,7 @@ export const generateMetadata = async ({
   const guide = getGuideBySlug(slug);
 
   if (!guide) {
-    return {
-      title: "가이드를 찾을 수 없어요",
-      robots: {
-        index: false,
-        follow: false,
-      },
-    };
+    notFound();
   }
 
   const hero = getGuideHeroFigure(guide.slug);
@@ -66,36 +61,56 @@ export const generateMetadata = async ({
  */
 const GuideDetailPage = async ({ params }: GuideDetailPageProps) => {
   const { slug } = await params;
-  const guide = getGuideBySlug(slug);
+  const baseGuide = getGuideBySlug(slug);
 
-  if (!guide) {
+  if (!baseGuide) {
     notFound();
   }
 
+  const guide = attachGuideDetails(baseGuide);
   const hero = getGuideHeroFigure(guide.slug);
   const pageUrl = getPageUrl(`/guides/${guide.slug}`);
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: guide.title,
-    description: guide.description,
-    datePublished: guide.publishedAt,
-    dateModified: guide.updatedAt,
-    inLanguage: "ko-KR",
-    mainEntityOfPage: pageUrl,
-    author: {
-      "@type": "Organization",
-      name: SITE_NAME,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: SITE_NAME,
-    },
-    ...(hero
-      ? {
-          image: [getPageUrl(hero.src)],
-        }
-      : {}),
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: guide.title,
+        description: guide.description,
+        datePublished: guide.publishedAt,
+        dateModified: guide.updatedAt,
+        inLanguage: "ko-KR",
+        mainEntityOfPage: pageUrl,
+        author: {
+          "@type": "Organization",
+          name: SITE_NAME,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: SITE_NAME,
+        },
+        ...(hero
+          ? {
+              image: [getPageUrl(hero.src)],
+            }
+          : {}),
+      },
+      ...(guide.faqs && guide.faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: guide.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
   };
 
   return (

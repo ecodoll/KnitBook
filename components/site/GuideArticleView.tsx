@@ -97,6 +97,105 @@ const GuideArticleView = ({ guide }: GuideArticleViewProps) => {
         })}
       </div>
 
+      {guide.steps && guide.steps.length > 0 ? (
+        <section aria-labelledby="guide-steps-heading" className="space-y-3">
+          <h2
+            id="guide-steps-heading"
+            className="font-heading text-xl font-semibold text-foreground"
+          >
+            손으로 따라 하는 순서
+          </h2>
+          <ol className="list-decimal space-y-2 pl-5 text-sm leading-7 text-muted-foreground">
+            {guide.steps.map((step) => (
+              <li key={step}>{step}</li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+
+      {guide.table ? (
+        <section aria-labelledby="guide-table-heading" className="space-y-3">
+          <h2
+            id="guide-table-heading"
+            className="font-heading text-xl font-semibold text-foreground"
+          >
+            {guide.table.caption}
+          </h2>
+          <div className="overflow-x-auto rounded-xl border border-border">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead className="bg-muted/60">
+                <tr>
+                  {guide.table.headers.map((header) => (
+                    <th
+                      key={header}
+                      className="px-3 py-2 font-medium text-foreground"
+                    >
+                      {header}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {guide.table.rows.map((row) => (
+                  <tr key={row.join("|")} className="border-t border-border">
+                    {row.map((cell, cellIndex) => (
+                      <td
+                        key={`${row[0]}-${cellIndex}`}
+                        className="px-3 py-2 align-top leading-6 text-muted-foreground"
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : null}
+
+      {guide.mistakes && guide.mistakes.length > 0 ? (
+        <section aria-labelledby="guide-mistakes-heading" className="space-y-3">
+          <h2
+            id="guide-mistakes-heading"
+            className="font-heading text-xl font-semibold text-foreground"
+          >
+            자주 생기는 실수
+          </h2>
+          <ul className="list-disc space-y-2 pl-5 text-sm leading-7 text-muted-foreground">
+            {guide.mistakes.map((mistake) => (
+              <li key={mistake}>{mistake}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {guide.faqs && guide.faqs.length > 0 ? (
+        <section aria-labelledby="guide-faq-heading" className="space-y-3">
+          <h2
+            id="guide-faq-heading"
+            className="font-heading text-xl font-semibold text-foreground"
+          >
+            이 글에서 자주 묻는 질문
+          </h2>
+          <div className="space-y-3">
+            {guide.faqs.map((faq) => (
+              <article
+                key={faq.question}
+                className="rounded-xl border border-border bg-card px-4 py-4"
+              >
+                <h3 className="font-heading text-base font-semibold text-foreground">
+                  {faq.question}
+                </h3>
+                <p className="mt-2 text-sm leading-7 text-muted-foreground">
+                  {faq.answer}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {relatedTools.length > 0 ? (
         <section
           aria-labelledby="related-tools-heading"
