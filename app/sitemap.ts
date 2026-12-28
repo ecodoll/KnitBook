@@ -35,7 +35,9 @@ const sitemap = (): MetadataRoute.Sitemap => {
 
   const guideEntries = guides.map((guide) => ({
     url: getPageUrl(`/guides/${guide.slug}`),
-    lastModified: new Date(guide.updatedAt),
+    lastModified: new Date(
+      guide.updatedAt < "2026-12-28" ? "2026-12-28" : guide.updatedAt
+    ),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

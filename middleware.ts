@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isAuthPath } from "@/lib/supabase/auth-routes";
+import { isKnownGuideSlug } from "@/lib/knitbook/guide-slugs";
 import { isProtectedPath } from "@/lib/knitbook/public-routes";
 import { updateSession } from "@/lib/supabase/middleware";
 
@@ -89,12 +90,74 @@ const hasSupabaseConfig = () => {
 };
 
 /**
+ * 없는 가이드 주소는 로딩 화면 없이 바로 404로 보낸다.
+ */
+const rejectUnknownGuide = (request: NextRequest) => {
+  const pathname = request.nextUrl.pathname;
+  if (!pathname.startsWith("/guides/")) {
+    return null;
+  }
+
+  const slug = pathname.slice("/guides/".length);
+  if (!slug || slug.includes("/") || isKnownGuideSlug(slug)) {
+    return null;
+  }
+
+  const html = `<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>가이드를 찾을 수 없어요 | KnitBook</title>
+    <style>
+      body { margin: 0; background: #f6f4f1; color: #2c2a28; font-family: sans-serif; line-height: 1.7; }
+      header, main { max-width: 48rem; margin: 0 auto; padding: 0 1rem; }
+      header { display: flex; align-items: center; height: 3.5rem; border-bottom: 1px solid #e4e0da; }
+      header a { color: #2c2a28; text-decoration: none; font-weight: 600; }
+      main { padding-top: 2.5rem; padding-bottom: 3rem; }
+      h1 { font-size: 1.75rem; line-height: 1.3; margin: 0 0 0.75rem; }
+      p { margin: 0 0 1rem; color: #5c5854; }
+      .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .actions a { display: inline-flex; align-items: center; border-radius: 0.6rem; padding: 0.45rem 0.85rem; text-decoration: none; }
+      .primary { background: #5f7a66; color: #fff; }
+      .secondary { border: 1px solid #d9d4cc; color: #2c2a28; background: #fff; }
+    </style>
+  </head>
+  <body>
+    <header><a href="/">KnitBook</a></header>
+    <main>
+      <h1>가이드를 찾을 수 없어요</h1>
+      <p>주소가 바뀌었거나 아직 없는 글일 수 있어요. 뜨개 가이드 목록에서 다시 찾아 보세요.</p>
+      <div class="actions">
+        <a class="primary" href="/guides">뜨개 가이드 보기</a>
+        <a class="secondary" href="/">홈으로</a>
+      </div>
+    </main>
+  </body>
+</html>`;
+
+  return new NextResponse(html, {
+    status: 404,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "X-Robots-Tag": "noindex, nofollow",
+    },
+  });
+};
+
+/**
  * KnitBook 요청 미들웨어 진입점이다.
  */
 const middleware = async (request: NextRequest) => {
   const markerRedirect = redirectCrawlerMarkerToHome(request);
   if (markerRedirect) {
     return markerRedirect;
+  }
+
+  const unknownGuide = rejectUnknownGuide(request);
+  if (unknownGuide) {
+    return unknownGuide;
   }
 
   const pathname = request.nextUrl.pathname;

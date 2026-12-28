@@ -53,6 +53,12 @@ const AboutPage = () => {
           개인 작품의 결과를 보장하지는 않습니다.
         </p>
         <p className="text-sm leading-7 text-muted-foreground">
+          글마다 따라 하는 순서, 출발 숫자 표, 자주 생기는 실수, 짧은 질문을
+          함께 둡니다. 숫자는 중간 굵기 실과 일반적인 손뜨개를 기준으로 한
+          출발점이며, 실제 작품에서는 스와치와 도안이 우선입니다. 다른 사이트의
+          글을 옮기거나, 같은 내용을 제목만 바꿔 반복하지 않습니다.
+        </p>
+        <p className="text-sm leading-7 text-muted-foreground">
           틀린 단수, 헷갈리는 설명, 빠진 주의 사항이 보이면{" "}
           <Link
             href="/contact"
