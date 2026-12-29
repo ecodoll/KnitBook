@@ -238,6 +238,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "린넨 위에서 세이지 그린 실을 검지에 걸고 나무 바늘로 뜨는 두 손",
     "실이 지나는 손가락을 정해 두면, 한 코씩 같은 힘으로 뜨기 쉬워집니다."
   ),
+  "pick-up-neckline": hero(
+    "pick-up-neckline-hero.jpg",
+    "린넨 위 세이지 그린 스웨터의 목선에서 코를 주워 올린 줄바늘과 고무단",
+    "목둘레를 따라 코를 주워 올리면, 넥이 몸판과 한 장으로 이어집니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
