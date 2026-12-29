@@ -43,6 +43,7 @@ export const GUIDE_SLUGS = [
   "stitch-markers",
   "slip-stitch-texture",
   "even-tension",
+  "pick-up-neckline",
 ] as const;
 
 const GUIDE_SLUG_SET = new Set<string>(GUIDE_SLUGS);
