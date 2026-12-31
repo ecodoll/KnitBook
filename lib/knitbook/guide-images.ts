@@ -243,6 +243,11 @@ const GUIDE_HEROES: Record<string, GuideFigureData> = {
     "린넨 위 세이지 그린 스웨터의 목선에서 코를 주워 올린 줄바늘과 고무단",
     "목둘레를 따라 코를 주워 올리면, 넥이 몸판과 한 장으로 이어집니다."
   ),
+  "weave-in-ends": hero(
+    "weave-in-ends-hero.jpg",
+    "린넨 위 세이지 그린 뜨개 안쪽에서 돗바늘로 실 끝을 넣는 모습과 가위",
+    "실 끝은 안쪽 코를 따라 넣고, 반대로 한 번 더 돌아와야 잘 빠지지 않습니다."
+  ),
 };
 
 const GUIDE_SECTION_FIGURES: Record<string, Record<string, GuideFigureData>> = {
