@@ -48,6 +48,7 @@ const GUIDE_CATEGORY_MAP: Record<string, GuideCategory> = {
   "slip-stitch-texture": "pattern",
   "even-tension": "beginner",
   "pick-up-neckline": "pattern",
+  "weave-in-ends": "project",
 };
 
 const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
@@ -88,6 +89,7 @@ const GUIDE_TOOL_MAP: Record<string, PublicToolMeta["slug"][]> = {
   "slip-stitch-texture": ["needles", "abbreviations"],
   "even-tension": ["needles", "yarn"],
   "pick-up-neckline": ["needles", "gauge"],
+  "weave-in-ends": ["yarn"],
 };
 
 export type GuideLevel = "beginner" | "intermediate";
